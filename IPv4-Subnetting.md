@@ -18,14 +18,14 @@ Here is the list of all subnetworks:
 | EmpB2                | 192.168.2.8/32          |
 | EmpC                 | 192.168.2.9/32          | 
 
-| Internet Core        | IPv4 Subnetwork Address | Broadcast Address   |
-| :------------------: |:-----------------------:| :------------------:|
-| Internet Core        | 2.2.2.0/24              | 2.2.2.255/24        |
-
 | Vlans Oeiras         | IPv4 Subnetwork Address | Broadcast Address   |
 | :------------------: |:-----------------------:| :------------------:|
 | EmpA2                | 192.168.1.248/30        | 192.168.1.251/30    |
 | EmpB2                | 192.168.1.252/30        | 192.168.1.255/30    |
+
+| Internet Core        | IPv4 Subnetwork Address | Broadcast Address   |
+| :------------------: |:-----------------------:| :------------------:|
+| Internet Core        | 2.2.2.0/24              | 2.2.2.255/24        |
 
 | Datacenters          | IPv4 Subnetwork Address | Broadcast Address   |
 | :------------------: |:-----------------------:| :------------------:|
