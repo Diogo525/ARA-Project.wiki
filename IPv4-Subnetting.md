@@ -1,10 +1,4 @@
-IPv4 Network Topology:
-
-![ipv4_network_topology_image]
-
-[ipv4_network_topology_image]: https://github.com/Diogo525/ARA-Project/blob/master/images/IPv4_network.png
-
-Here is the list of all subnetworks:
+List of all the IPv4 subnets:
 
 | Routers              | IPv4 Loopback 0 Address |
 | :------------------: |:-----------------------:|
