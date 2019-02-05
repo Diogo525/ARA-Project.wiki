@@ -30,13 +30,25 @@ Here is the list of all subnetworks:
 | Datacenter Oeiras    | 10.2.0.0/18             | 10.2.63.255/18      |
 | Datacenter Aveiro    | 10.2.64.0/18            | 10.2.127.255/18     |
 
+| ISP PT1 (AS40000)    | IPv4 Subnetwork Address | Broadcast Address   |
+| :------------------: |:-----------------------:| :------------------:|
+| netL1                | 65.0.1.0/24             | 65.0.1.255/24       |
 
+| ISP ES (AS20000)     | IPv4 Subnetwork Address | Broadcast Address   |
+| :------------------: |:-----------------------:| :------------------:|
+| netM1                | 190.100.1.0/24          | 190.100.1.255/24    |
+| netM2                | 190.200.1.0/24          | 190.200.1.255/24    |
 
+| External BGP peering links | IPv4 Subnetwork Address | Broadcast Address   |
+| :------------------------: |:-----------------------:| :------------------:|
+| Madrid <-> Lisboa2         | 5.4.4.0/30              | 5.4.4.3/30          |
+| Madrid <-> Porto           | 5.4.4.4/30              | 5.4.4.7/30          |
+| Lisboa1 <-> Lisboa2        | 5.4.4.8/30              | 5.4.4.11/30         |
+| Lisboa1 <-> Madrid         | 5.4.4.12/30             | 5.4.4.15/30         |
 
-
-
-
-
+| Internet Core        | IPv4 Subnetwork Address | Broadcast Address   |
+| :------------------: |:-----------------------:| :------------------:|
+| Internet Core        | 2.2.2.0/24              | 2.2.2.255/24        |
 
 
 
