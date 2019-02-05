@@ -1,6 +1,6 @@
 ### List of all the IPv4 subnets:
 
-### IPS-PT2 (AS1000)
+### ISP-PT2 (AS1000)
 
 | Vlans Oeiras             | IPv4 Subnetwork Address     | Broadcast Address       |
 | :----------------------: |:---------------------------:| :----------------------:|
