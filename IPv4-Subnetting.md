@@ -1,6 +1,6 @@
 ### List of all the IPv4 subnets:
 
-### ISP-PT2 (AS1000)
+### ISP-PT2 AS1000
 
 | Vlans Oeiras             | IPv4 Subnetwork Address     | Broadcast Address       |
 | :----------------------: |:---------------------------:| :----------------------:|
@@ -24,13 +24,13 @@
 | Corporate Client B2      | 111.1.1.128/25              | 111.1.1.255/25          |
 | Corporate Client C       | 112.1.1.0/24                | 112.1.1.255/24          |
 
-### ISP-PT1 (AS40000)
+### ISP-PT1 AS40000
 
 | Network              | IPv4 Subnetwork Address | Broadcast Address   |
 | :------------------: |:-----------------------:| :------------------:|
 | netL1                | 65.0.1.0/24             | 65.0.1.255/24       |
 
-### ISP-PT2 (AS20000)
+### ISP-PT2 AS20000
 
 | Networks             | IPv4 Subnetwork Address | Broadcast Address   |
 | :------------------: |:-----------------------:| :------------------:|
