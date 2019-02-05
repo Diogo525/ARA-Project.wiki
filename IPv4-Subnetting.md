@@ -46,9 +46,19 @@ Here is the list of all subnetworks:
 | Lisboa1 <-> Lisboa2        | 5.4.4.8/30              | 5.4.4.11/30         |
 | Lisboa1 <-> Madrid         | 5.4.4.12/30             | 5.4.4.15/30         |
 
-| Internet Core        | IPv4 Subnetwork Address | Broadcast Address   |
-| :------------------: |:-----------------------:| :------------------:|
-| Internet Core        | 2.2.2.0/24              | 2.2.2.255/24        |
+| Internet Core        | IPv4 Subnetwork Address |
+| :------------------: |:-----------------------:|
+| Internet Core        | 2.2.2.0/24              |
 
-
+| Routers              | IPv4 Loopback 0 Address |
+| :------------------: |:-----------------------:|
+| EmpB1                | 10.2.128.0/17           |
+| Aveiro               | 10.2.0.0/18             |
+| Lisboa2              | 10.2.64.0/18            | 
+| Oeiras               | 10.2.128.0/17           |
+| EmpA1                | 10.2.0.0/18             |
+| Porto                | 10.2.64.0/18            | 
+| EmpA2                | 10.2.128.0/17           |
+| EmpB2                | 10.2.0.0/18             |
+| EmpC                 | 10.2.64.0/18            | 
 
