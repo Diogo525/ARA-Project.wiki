@@ -57,8 +57,8 @@
 
 ## BGP and OSPF configuration
 The network core of the ISP-PT2 will run:
-* iBGP: to maintain a (large) database of routes for all the networks, which enables the ISP to route the received packets accordingly
-* OSPF: used to support the creation of MPLS LSPs (Label-Switched Paths) inside the core. The OSPF process used has the ID=1 and it will not have any knowledge about routes to external networks. 
+* BGP: to maintain a (large) database of routes for all the networks, which enables the ISP to route the received packets accordingly
+* OSPF: used to support the creation of MPLS LSPs (Label-Switched Paths) inside the core. The OSPF process used has the ID=1 and it will not have any knowledge about routes to external networks. The datacenter networks are the only exception where they will be connected to the ISP and running the same OSPF process.
 
 kjgk
 
