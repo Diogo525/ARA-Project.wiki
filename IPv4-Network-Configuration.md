@@ -56,10 +56,24 @@
 | EmpC                 | 192.168.2.9/32          | 
 
 ## BGP and OSPF configuration
-The network core of the ISP-PT2 will run:
-* BGP: to maintain a (large) database of routes for all the networks, which enables the ISP to route the received packets accordingly
+The network core of the ISP-PT2 runs:
+* BGP: to maintain a (large) database of routes to all networks, which enables the ISP to route the received packets accordingly
 * OSPF: used to support the creation of MPLS LSPs (Label-Switched Paths) inside the core. The OSPF process used has the ID=1 and it will not have any knowledge about routes to external networks. The datacenter networks are the only exception where they will be connected to the ISP and running the same OSPF process.
 
+ISP-PT2 connects with external ASs and private ASs using eBGP and inside the network core runs iBGP.
+
+**Private AS**
+
+The AS65400 is a private AS. This means that the AS number 65400 of all route updates, that originate from AS65400, sent to external ASs has to be removed from the AS-PATH attribute. The private AS number remains in the route updates inside the providers netowrk, only being remove on the ASBRs connected to external ASs
+
+**OSPF processes**
+
+The connections between the client networks and the ISP-PT2 run OSPF, with each having a different process id (the process id for this connections can be the same, only not equal to the process id running inside the network core):
+
+* Corporate A has OSPF process 2
+* Corporate B has OSPF process 3
+
+Each OSPF process is then redistributed to BGP, on the ASBRs, for it to learn routes towards the client networks. 
 
 
 
