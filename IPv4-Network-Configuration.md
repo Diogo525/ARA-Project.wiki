@@ -100,11 +100,28 @@ Oeiras(config)# encapsulation dot1Q 3
 Oeiras(config)# ip address 192.168.1.253 255.255.255.252
 ```
 
+**MP-BGP routing constraints**
 
+**a) IP traffic towards the Internet should be always routed via ISP-PT1**
 
+For the traffic towards the Internet Core to be routed via ISP-PT1, the Local Preference attribute was used along with a route-map. This attribute allows the configuration of a prefered exit of traffic leaving the the current AS and the route-maps performs filtering in order to only apply the local preference to routes with destination in the Internet Core.
 
+```
+Lisboa2(config)# ip prefix-list internet-destination seq 10 permit 2.2.2.0/24
 
+Lisboa2(config)# route-map route-through-lisboa2 permit 10
+Lisboa2(config-route-map)# match ip address prefix-list internet-destination
+Lisboa2(config-route-map)# set local-preference 200
+!! empty clause
+Lisboa2(config)# route-map route-through-lisboa2 permit 20
 
+Lisboa2(config)# router bgp 1000
+Lisboa2(config-router)# address-family ipv4 unicast
+Lisboa2(config-router-af)# neighbor 5.4.4.9 route-map route-through-lisboa2 in
+```
+
+!!! every route being advertised from the internet core to the Lisboa2 router will have local preference 200
+!!! the local preference is exchanged on all internal BGP routers (so the EmpC router will not have this local prference configured).
  
 
 
