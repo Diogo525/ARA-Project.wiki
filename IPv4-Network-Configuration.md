@@ -64,17 +64,29 @@ ISP-PT2 connects with external ASs and private ASs using eBGP and inside the net
 
 **Private AS**
 
-The AS65400 is a private AS. This means that the AS number 65400 of all route updates, that originate from AS65400, sent to external ASs has to be removed from the AS-PATH attribute. The private AS number remains in the route updates inside the providers netowrk, only being remove on the ASBRs connected to external ASs
+The AS65400 is a private AS. This means that the AS number 65400 of all route updates, that originate from AS65400, sent to external ASs has to be removed from the AS-PATH attribute. The private AS number remains in the route updates inside the providers network, only being removed by the ASBRs connected to external ASs. The following command was used in the routers Lisboa2 and Porto:
 
-**OSPF processes**
+```
+neighbor <interface-ip> remove-private-as all
+```
 
-The connections between the client networks and the ISP-PT2 run OSPF, with each having a different process id (the process id for this connections can be the same, only not equal to the process id running inside the network core):
+**Client networks**
+
+The connections between the client networks and the ISP-PT2 run OSPF, with each having a different process id from the network core:
 
 * Corporate A has OSPF process 2
 * Corporate B has OSPF process 3
 
-Each OSPF process is then redistributed to BGP, on the ASBRs, for it to learn routes towards the client networks. 
+Each OSPF process is then redistributed to BGP, on the ASBRs, for it to learn the routes towards the client networks. 
 
+The clients have a default route towards the providers edge router in order to communicate with external networks.
+
+**Network netD**
+
+This network is used to connected multiple clients to the same router interface of the providers edge router. To run an OSPF process for each client in the same interface, sub-interfaces needed to be created along with the correspondent vlans:
+
+* f1/0.2: 192.168.1.2, vlan 2 (for EmpA2)
+* f1/0.3: 192.168.1.3, vlan 3 (for EmpB2)
 
 
 
