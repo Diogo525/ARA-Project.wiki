@@ -60,7 +60,7 @@ The network core of the ISP-PT2 runs:
 * BGP: to maintain a (large) database of routes to all networks, which enables the ISP to route the received packets accordingly
 * OSPF: used to support the creation of MPLS LSPs (Label-Switched Paths) inside the core. The OSPF process used has the ID=1 and it will not have any knowledge about routes to external networks. The datacenter networks are the only exception where they will be connected to the ISP and running the same OSPF process.
 
-ISP-PT2 connects with external ASs and private ASs using eBGP and inside the network core runs iBGP.
+ISP-PT2 connects with external ASs and private ASs using eBGP and inside the network core runs iBGP. ISP-PT2 is a multi-homed transit AS so it routes traffic from external ASs (20000 and 40000 in this case).
 
 **Private AS**
 
@@ -85,13 +85,25 @@ The clients have a default route towards the providers edge router in order to c
 
 This network is used to connected multiple clients to the same router interface of the providers edge router. To run an OSPF process for each client in the same interface, sub-interfaces needed to be created along with the correspondent vlans:
 
-* f1/0.2: 192.168.1.2, vlan 2 (for EmpA2)
-* f1/0.3: 192.168.1.3, vlan 3 (for EmpB2)
+* f1/0.2: 192.168.1.249, vlan 2 (for EmpA2)
+* f1/0.3: 192.168.1.253, vlan 3 (for EmpB2)
+
+```
+!! sub-interface for EmpA2, vlan 2
+Oeiras(config)# int f1/0.2
+Oeiras(config)# encapsulation dot1Q 2
+Oeiras(config)# ip address 192.168.1.249 255.255.255.252
+
+!! sub-interface for EmpB2, vlan 3
+Oeiras(config)# int f1/0.3
+Oeiras(config)# encapsulation dot1Q 3
+Oeiras(config)# ip address 192.168.1.253 255.255.255.252
+```
 
 
 
 
-ISP-PT2 is a multi-homed transit AS so it's going to route traffic from external ASs (20000 and 40000 in this case).
+
 
  
 
