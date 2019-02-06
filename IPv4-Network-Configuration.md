@@ -56,8 +56,16 @@
 | EmpC                 | 192.168.2.9/32          | 
 
 ## BGP and OSPF configuration
+The network core of the ISP-PT2 will run:
+* iBGP: to maintain a (large) database of routes for all the networks, which enables the ISP to route the received packets accordingly
+* OSPF: used to support the creation of MPLS LSPs (Label-Switched Paths) inside the core. The OSPF process used has the ID=1 and it will not have any knowledge about routes to external networks. 
 
-ISP-PT2 is a multi-homed transit AS, so it's going to route traffic from external ASs (20000 and 40000 in this case).
+kjgk
+
+
+
+
+ISP-PT2 is a multi-homed transit AS so it's going to route traffic from external ASs (20000 and 40000 in this case).
 
  
 
