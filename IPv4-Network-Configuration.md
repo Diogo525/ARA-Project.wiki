@@ -55,4 +55,21 @@
 | EmpB2                | 192.168.2.8/32          |
 | EmpC                 | 192.168.2.9/32          | 
 
+## BGP and OSPF configuration
+
+ISP-PT2 is a multi-homed transit AS, so it's going to route traffic from external ASs (20000 and 40000 in this case).
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
 
