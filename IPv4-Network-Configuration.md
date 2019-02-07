@@ -4,7 +4,7 @@
 
 [ipv4_network_topology_image]: https://github.com/Diogo525/ARA-Project/blob/master/images/IPv4_network.png
 
-## List of all the IPv4 subnets:
+## List of all the IPv4 subnets
 
 |                                | **IPv4 Subnetwork Address** | **Broadcast Address**   |
 | :----------------------------: |:---------------------------:| :----------------------:|
