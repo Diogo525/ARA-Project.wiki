@@ -433,7 +433,7 @@ view "lisboa"{
 ## include "/etc/bind/named.conf.default-zones";
 ```
 
-To test the configurations in the 3 added files, the following commands are used (in the VM terminal):
+To test the configurations of the 3 added files, the following commands are used (in the VM terminal):
 
 ```
 CDNserver$ named-checkzone aracdn.com aracdn.com-aveiro.db
