@@ -122,7 +122,7 @@ Lisboa2(config-router)# address-family ipv4 unicast
 Lisboa2(config-router-af)# neighbor 5.4.4.9 route-map route-through-lisboa2 in
 ```
 
-Every route being advertised by Lisboa2 router that is towards the Internet Core will have local preference 200. The local preference is shared between all internal BGP routers (the EmpC router won't receive this local preference value in the route updates because it runs eBGP with the ISP-PT2). This way when routes to the Internet Core are analysed by the iBGP routers, the ones with the next-hop to Lisboa2 are going to be prefered:
+Every route being advertised by Lisboa2 router that is towards the Internet Core will have local preference 200. The local preference is shared between all iBGP peers (the EmpC router won't receive this local preference value in the route updates because it runs eBGP with the ISP-PT2). This way when routes to the Internet Core are analysed by the iBGP routers, the ones with the next-hop to Lisboa2 are going to be prefered:
 
 ```
 Porto#show ip bgp
@@ -137,13 +137,45 @@ Origin codes: i - IGP, e - EGP, ? - incomplete
 (...)
 ```
 
+The same procedure was used to accomplish the requirements b1) and b2).
 
+**b1) IP traffic towards all AS20000 networks, should be preferably routed via Lisboa2 from Oeiras**
 
+```
+Oeiras(config)# ip prefix-list as20000-destination seq 10 permit 190.100.1.0/24
+Oeiras(config)# ip prefix-list as20000-destination seq 20 permit 190.200.1.0/24
 
+!! Route-map to send traffic through porto
+Oeiras(config)# route-map route-through-lisboa2 permit 10
+Oeiras(config-route-map)# match ip address prefix-list as20000-destination
+!! default local preference is 100
+Oeiras(config-route-map)# set local-preference 110
+Oeiras(config)# route-map route-through-lisboa2 permit 20
 
+!! Update neighbor relationships with the route-map 
+Oeiras(config)# router bgp 1000
+Oeiras(config-router)# address-family ipv4 unicast
+Oeiras(config-router-af)# neighbor 192.168.2.3 route-map route-through-lisboa2 in
+```
 
+**b2) IP traffic towards all AS20000 networks, should be preferably routed via Porto from Aveiro**
 
+```
+Aveiro(config)# ip prefix-list as20000-destination seq 10 permit 190.100.1.0/24
+Aveiro(config)# ip prefix-list as20000-destination seq 20 permit 190.200.1.0/24
 
+!! Route-map to send traffic through porto
+Aveiro(config)# route-map route-through-porto permit 10
+Aveiro(config-route-map)# match ip address prefix-list as20000-destination
+!! default local preference is 100, so a bigger number needs to be specified
+Aveiro(config-route-map)# set local-preference 110
+Aveiro(config)# route-map route-through-porto permit 20
+
+!! Update neighbor relationships with the route-map 
+Aveiro(config)# router bgp 1000
+Aveiro(config-router)# address-family ipv4 unicast
+Aveiro(config-router-af)# neighbor 192.168.2.6 route-map route-through-porto in
+```
 
 
 
