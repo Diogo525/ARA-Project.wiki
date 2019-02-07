@@ -329,6 +329,123 @@ Lisboa2(config)# int f1/0
 Lisboa2(config-if)# ip policy route-map external-AS-through-tunnel1
 ```
 
+## CDN configuration
+
+To ping aracdn.com, a DNS server has to be configured. However because we also need to provide redirection of traffic according to the geographic location, the DNS server will also serve as the CDN server (it is a geographically aware DNS server for CDN deployment). To implement these features, a Virtual Machine was added to the Datacenter Aveiro network (running Ubuntu 12.04 Server i386).
+
+Configuration of a static IP address and default gateway in the file **/etc/network/interfaces**:
+
+```
+(...)
+## the eth0 lines were commented
+
+auto eth1
+iface eth1 inet static
+address 10.2.64.10
+netmask 255.255.192.0
+gateway 10.2.64.1
+```
+
+For DNS and CDN redirection, the bind9 service was used and several files in the path **/etc/bind/** needed to be created and configured:
+
+* the file **aracdn.com-aveiro.db**
+
+```
+$TTL 604800
+$ORIGIN aracdn.com.
+@       IN       SOA   nsl.aracdn.com.	adm.aracdn.com. (
+                           2                    ; Serial
+                           604800               ; Refresh
+                           86400                ; Retry
+                           2419200              ; Expire
+                           604800 )             ; Negative Cache TTL
+        IN      NS      nsl.aracdn.com.
+        IN      A       10.2.64.10
+nsl     IN      A       10.2.64.10
+```
+
+ * the file **aracdn.com-lisboa.db**
+
+```
+$TTL 604800
+$ORIGIN aracdn.com.
+@       IN       SOA   nsl.aracdn.com.	adm.aracdn.com. (
+                           2                    ; Serial
+                           604800               ; Refresh
+                           86400                ; Retry
+                           2419200              ; Expire
+                           604800 )             ; Negative Cache TTL
+        IN      NS      nsl.aracdn.com.
+        IN      A       10.2.128.2
+nsl     IN      A       10.2.64.10
+```
+
+ * the file **aracdn.com-oeiras.db**
+
+```
+$TTL 604800
+$ORIGIN aracdn.com.
+@       IN       SOA   nsl.aracdn.com.	adm.aracdn.com. (
+                           2                    ; Serial
+                           604800               ; Refresh
+                           86400                ; Retry
+                           2419200              ; Expire
+                           604800 )             ; Negative Cache TTL
+        IN      NS      nsl.aracdn.com.
+        IN      A       10.2.0.2
+nsl     IN      A       10.2.64.10
+```
+
+ * the following lines were added to the file **named.conf.local**
+
+```
+view "aveiro" {
+	match-clients{110.1.1.0/25; 111.1.1.0/25;};
+	allow-recursion{any;};
+	zone "aracdn.com"{
+		type master;
+		file "/etc/bind/aracdn.com-aveiro.db";
+	};
+};
+
+view "oeiras"{
+	match-clients{110.1.1.128/25; 111.1.1.128/25; 112.1.1.0/24;};
+	allow-recursion{any;};
+	zone "aracdn.com"{
+		type master;
+		file "/etc/bind/aracdn.com-oeiras.db";
+	};
+};
+
+view "lisboa"{
+	match-clients{any;};
+	allow-recursion{any;};
+	zone "aracdn.com"{
+		type master;
+		file "/etc/bind/aracdn.com-lisboa.db";
+	};
+};
+```
+
+ * and the following line was commented in the file **named.conf**
+
+```
+## include "/etc/bind/named.conf.default-zones";
+```
+
+To test the configurations in the 3 added files, the following commands are used (in the VM terminal):
+
+```
+CDNserver$ named-checkzone aracdn.com aracdn.com-aveiro.db
+CDNserver$ named-checkzone aracdn.com aracdn.com-lisboa.db
+CDNserver$ named-checkzone aracdn.com aracdn.com-oeiras.db
+```
+
+Finally the bind9 service is restarted:
+
+```
+CDNserver$ service bind9 restart
+```
 
 
 
