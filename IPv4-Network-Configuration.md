@@ -62,6 +62,8 @@ The network core of the ISP-PT2 runs:
 
 ISP-PT2 connects with external ASs and private ASs using eBGP and inside the network core runs iBGP. ISP-PT2 is a multi-homed transit AS so it routes traffic from external ASs (20000 and 40000 in this case).
 
+Because the ISP-PT2 network core only has 4 routers, an iBGP full mesh can be used. For larger BGP networks route reflectors are used to avoid an iBGP full mesh.
+
 **Private AS**
 
 The AS65400 is a private AS. This means that the AS number 65400 of all route updates, that originate from AS65400, sent to external ASs has to be removed from the AS-PATH attribute. The private AS number remains in the route updates inside the providers network, only being removed by the ASBRs connected to external ASs. The following command was used in the routers Lisboa2 and Porto:
@@ -134,7 +136,8 @@ Origin codes: i - IGP, e - EGP, ? - incomplete
 *                   5.4.4.5                  0             0 20000 i
 (...)
 ```
- 
+
+
 
 
 
