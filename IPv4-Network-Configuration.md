@@ -177,6 +177,52 @@ Aveiro(config-router)# address-family ipv4 unicast
 Aveiro(config-router-af)# neighbor 192.168.2.6 route-map route-through-porto in
 ```
 
+**c) IP traffic for remote SIP proxy 2 (to network netL1) must be routed via Porto using the direct
+peering link to ISP ES**
+
+To send traffic from SIP Proxy 2 network to netL1 according to the requirement, policy-based routing was used. It's applied to the packets received by Lisboa2 router (interface f2/0), that come from the SIP Proxy 2 network and destined to netL1.
+
+```
+!! extended ACL used for specifying the destination address
+Lisboa2(config)# ip access-list extended 101
+Lisboa2(config-ext-nacl)# permit ip 112.1.1.0 0.0.0.255 65.0.1.0 0.0.0.255
+
+Lisboa2(config)# route-map SIP2-to-netL1-through-Porto permit 10
+Lisboa2(config-route-map)# match ip address 101
+!set ip next-hop 192.168.2.6
+Lisboa2(config-route-map)# set ip next-hop 10.0.0.2
+Lisboa2(config)# route-map SIP2-to-netL1-through-Porto permit 20
+
+!! apply route-map to the interface where the packets from the SIP proxy 2 network are received
+Lisboa2(config)# int f2/0
+Lisboa2(config-if)# ip policy route-map SIP2-to-netL1-through-Porto
+```
+
+The Porto router also needs to be configured to prevent the traffic from going back to the Lisboa2 router:
+
+```
+Porto(config)# ip access-list extended 101
+Porto(config-ext-nacl)#permit ip 112.1.1.0 0.0.0.255 65.0.1.0 0.0.0.255
+
+Porto(config)# route-map SIP2-to-netL1-through-Porto permit 10
+Porto(config-route-map)# match ip address 101
+Porto(config-route-map)# set ip next-hop 5.4.4.5
+Porto(config)# route-map SIP2-to-netL1-through-Porto permit 20
+
+!! apply route-map to the interface where the packets from the SIP proxy 2 network are received
+Porto(config)# int f1/1
+Porto(config-if)# ip policy route-map SIP2-to-netL1-through-Porto
+```
+
+
+
+
+
+
+
+
+
+
 
 
 
