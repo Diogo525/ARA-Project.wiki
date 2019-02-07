@@ -120,8 +120,20 @@ Lisboa2(config-router)# address-family ipv4 unicast
 Lisboa2(config-router-af)# neighbor 5.4.4.9 route-map route-through-lisboa2 in
 ```
 
-!!! every route being advertised from the internet core to the Lisboa2 router will have local preference 200
-!!! the local preference is exchanged on all internal BGP routers (so the EmpC router will not have this local prference configured).
+Every route being advertised by Lisboa2 router that is towards the Internet Core will have local preference 200. The local preference is shared between all internal BGP routers (the EmpC router won't receive this local preference value in the route updates because it runs eBGP with the ISP-PT2). This way when routes to the Internet Core are analysed by the iBGP routers, the ones with the next-hop to Lisboa2 are going to be prefered:
+
+```
+Porto#show ip bgp
+BGP table version is 31, local router ID is 192.168.2.6
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal,
+              r RIB-failure, S Stale, m multipath, b backup-path, x best-external, f RT-Filter
+Origin codes: i - IGP, e - EGP, ? - incomplete
+
+   Network          Next Hop            Metric LocPrf Weight Path
+*>i2.2.2.0/24       192.168.2.3              0    200      0 40000 i
+*                   5.4.4.5                  0             0 20000 i
+(...)
+```
  
 
 
