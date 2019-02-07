@@ -214,15 +214,40 @@ Porto(config)# int f1/1
 Porto(config-if)# ip policy route-map SIP2-to-netL1-through-Porto
 ```
 
+**d) Packets from AS65400 should be routed to the Internet as generic, but should be routed via
+Lisbon2 to reach netM1**
 
+The packets from AS65400 should not have a specific path towards the Internet but they should be routed via Lisbon2 to reach netM1.
 
+```
+Lisboa2(config)# ip access-list extended 102
+Lisboa2(config-ext-nacl)# permit ip 112.1.1.0 0.0.0.255 190.100.1.0 0.0.0.255
 
+Lisboa2(config)# route-map AS65400-to-netM1-through-Lisboa2 permit 10
+Lisboa2(config-route-map)# match ip address 102
+Lisboa2(config-route-map)# set ip next-hop 5.4.4.9
+Lisboa2(config)# route-map AS65400-to-netM1-through-Lisboa2 permit 20
 
+Lisboa2(config)# int f2/0
+Lisboa2(config-if)# ip policy route-map AS65400-to-netM1-through-Lisboa2
+```
 
+**In order to apply both route-maps, from c) and d), to the same interface of the router Lisboa2, both need to be merged into a single route-map:**
 
+```
+!! SIP proxy 2 network to netL1
+Lisboa2(config)# route-map AS65400-routemap permit 10
+Lisboa2(config-route-map)# match ip address 101
+Lisboa2(config-route-map)# set ip next-hop 10.0.0.2
+!! AS 65400 to netM1
+Lisboa2(config)# route-map AS65400-routemap permit 20
+Lisboa2(config-route-map)# match ip address 102
+Lisboa2(config-route-map)# set ip next-hop 5.4.4.9
+Lisboa2(config)# route-map AS65400-routemap permit 30
 
-
-
+Lisboa2(config)# int f2/0
+Lisboa2(config-if)# ip policy route-map AS65400-routemap
+```
 
 
 
