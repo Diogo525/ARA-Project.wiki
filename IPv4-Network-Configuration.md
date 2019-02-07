@@ -249,6 +249,47 @@ Lisboa2(config)# int f2/0
 Lisboa2(config-if)# ip policy route-map AS65400-routemap
 ```
 
+## MPLS Configuration
+
+**a) External AS transit traffic should be routed (between Lisboa2 and Porto) over a MPLS tunnel,
+with reserved bandwidth of 30Mbps**
+
+To enable MPLS traffic-engineering on a router, the following command needs to be entered in global configuration mode:
+
+```
+Lisboa2(config)# mpls traffic-eng tunnels 
+```
+
+To enable the MPLS TE features in OSPF:
+
+```
+!! activate mpls-te on the process running in the core
+Lisboa2(config)# router ospf 1
+Lisboa2(config-router)# mpls traffic-eng area 0
+Lisboa2(config-router)# mpls traffic-eng router-id Loopback 0
+```
+
+To support MPLS traffic engineering the label distribution protocol RSVP-TE was chosen. This protocol runs inside the network core and is configured on the interfaces connected to the core:
+
+```
+!! interface connected to the core
+Lisboa2(config)# int f1/1
+!! interface configured for MPLS TE 
+Lisboa2(config-if)# mpls traffic-eng tunnels
+!!  bandwidth on the interface that can be used by MPLS TE tunnels: 100 Mbps = 100000kbps (reverved to RSVP)
+Lisboa2(config-if)# ip rsvp bandwidth 100000 100000
+
+!! interface connected to Oeiras
+Lisboa2(config)# int f2/1
+!! interface configured for MPLS TE 
+Lisboa2(config-if)# mpls traffic-eng tunnels 
+Lisboa2(config-if)# ip rsvp bandwidth 100000 100000
+```
+
+
+
+
+
 
 
 
