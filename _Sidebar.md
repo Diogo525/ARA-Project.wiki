@@ -4,9 +4,7 @@
 
 [IPv4 Network Configuration](https://github.com/Diogo525/ARA-Project/wiki/IPv4-Network-Configuration)
 
-* [IPv4 Subnetting](https://github.com/Diogo525/ARA-Project/wiki/IPv4-Network-Configuration#IPv4-Subnetting) 
-
-* [IPv4 OSPF Configuration](https://github.com/Diogo525/ARA-Project/wiki/IPv4-Network-Configuration#IPv4-OSPF-configuration)
+* [BGP and OSPF configuration](https://github.com/Diogo525/ARA-Project/wiki/IPv4-Network-Configuration#BGP-and-OSPF-configuration)
 
 * [IPv4 BGP Configuration](https://github.com/Diogo525/ARA-Project/wiki/IPv4-Network-Configuration#IPv4-BGP-configuration)
 
