@@ -286,10 +286,48 @@ Lisboa2(config-if)# mpls traffic-eng tunnels
 Lisboa2(config-if)# ip rsvp bandwidth 100000 100000
 ```
 
+Configuration of a static tunnel between Lisboa2 and Porto:
 
+```
+Lisboa2(config)# int tunnel 1
+Lisboa2(config-if)# ip unnumbered Loopback0
+!! loopback interface of Poroto router
+Lisboa2(config-if)# tunnel destination 192.168.2.6
+Lisboa2(config-if)# tunnel mode mpls traffic-eng
+!! bandwidth reserved for the mpls tunnel
+Lisboa2(config-if)# tunnel mpls traffic-eng bandwidth 30000 	! 30Mbps
+Lisboa2(config-if)# tunnel mpls traffic-eng path-option 1 explicit name path1
+```
 
+Configuration of an explicit path to tunnel 1:
 
+```
+Lisboa2(config)# ip explicit-path name path1 enable
+Lisboa2(cfg-ip-expl-path)# next-address 10.0.0.2
+```
 
+Creation of route-maps to send traffic destined to netM1 and netM2 towards the tunnel 1:
+
+```
+!! netL1 to netM1
+Lisboa2(config)# ip access-list extended 103
+Lisboa2(config-ext-nacl)# permit ip 65.0.1.0 0.0.0.255 190.100.1.0 0.0.0.255
+!! netL1 to netM2
+Lisboa2(config)# ip access-list extended 104
+Lisboa2(config-ext-nacl)# permit ip 65.0.1.0 0.0.0.255 190.200.1.0 0.0.0.255
+
+Lisboa2(config)# route-map external-AS-through-tunnel1 permit 10
+Lisboa2(config-route-map)# match ip address 103
+Lisboa2(config-route-map)# set default interface Tunnel1
+Lisboa2(config)# route-map external-AS-through-tunnel1 permit 20
+Lisboa2(config-route-map)# match ip address 104
+Lisboa2(config-route-map)# set default interface Tunnel1
+Lisboa2(config)# route-map external-AS-through-tunnel1 permit 30
+
+!! apply route map to the interface that connects to the external AS
+Lisboa2(config)# int f1/0
+Lisboa2(config-if)# ip policy route-map external-AS-through-tunnel1
+```
 
 
 
