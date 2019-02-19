@@ -1,6 +1,6 @@
 **Wiki**
 
-* [Home](https://github.com/Diogo525/ARA-Project/wiki)
+[Home](https://github.com/Diogo525/ARA-Project/wiki)
 
 [IPv4 Network Configuration](https://github.com/Diogo525/ARA-Project/wiki/IPv4-Network-Configuration)
 
